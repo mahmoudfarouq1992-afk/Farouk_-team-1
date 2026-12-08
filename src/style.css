@@ -66,3 +66,6 @@
 .endo .act h3{font-size:11px}
 .endo select,.endo input[type=date]{font-size:11px!important;padding:3px 6px!important}
 }
+
+.endo header .exp{float:right;background:#fff;color:#0B7C86;border:0;border-radius:14px;padding:4px 12px;font:600 12px/1.4 inherit;cursor:pointer}
+.endo header .exp:hover{background:#e6f4f5}
