@@ -6,6 +6,17 @@ import { RC } from './rc';
 import { CO } from './coach';
 import { DA } from './daily';
 
+
+function exportXls(){const m=document.getElementById('m');if(!m)return;const esc=(t:string)=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ let body='';const title=(document.querySelector('#nav button.on')?.textContent||'Dashboard').trim();
+ m.querySelectorAll('.card').forEach((c:any)=>{const tb=c.querySelector('table');if(!tb)return;const h=c.querySelector('h2');let rows='';
+  tb.querySelectorAll('tr').forEach((r:any)=>{if(r.style.display==='none')return;rows+='<tr>'+[...r.children].map((x:any)=>{const tag=x.tagName==='TH'?'th':'td';return `<${tag}>${esc(x.innerText.replace(/[\u2195\u25B2\u25BC\u2191\u2193]/g,'').trim())}</${tag}>`}).join('')+'</tr>'});
+  body+=(h?`<h3>${esc(h.innerText.trim())}</h3>`:'')+`<table border="1">${rows}</table><br>`});
+ if(!body){alert('No table in this tab to export.');return}
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><h2>Farouk team: ${esc(title)}</h2>${body}</body></html>`;
+ const b=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});const a=document.createElement('a');const d=new Date();const p2=(x:number)=>String(x).padStart(2,'0');
+ a.href=URL.createObjectURL(b);a.download=`Farouk-${title.replace(/[^A-Za-z0-9]+/g,'-')}-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.xls`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
 export function App() {
     const root = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -104,7 +115,7 @@ function coach(){const f1=(x:number)=>x.toFixed(1);
 function perf(r:string,k:string){
  const sm=VIS[k].sum[r]||{},dl=VIS[k].daily[r]||[],lbl=k=='PH'?'Pharmacy visits':(k=='AM'?'AM visits (doctors)':'PM visits (doctors)');
  let o=`<div class="card"><h2>${r}: ${lbl}</h2><div class="kp" style="margin-top:8px"><div><b>${f1(sm.avg)}</b><span>${k=='PM'?'Call rate':'Visits per day'}</span></div><div><b>${sm.total??'-'}</b><span>Total visits</span></div><div><b>${sm.days??'-'}</b><span>Working days</span></div>`;
- if(k=='PM'){const PP:any={'Adel Abdelazim':361,'Ahmed Saad':385,'Hesham Hazem':379,'Mohamed Hamdy':360,'Mounir Borham':329,'Tawfeek George':341};const pt_=r=='Farouk'?Object.values(PP).reduce((a:any,b:any)=>a+b,0) as number:PP[r];if(pt_&&sm.days){const PD:any={'Adel Abdelazim':29,'Ahmed Saad':33,'Hesham Hazem':33,'Mohamed Hamdy':30,'Mounir Borham':29,'Tawfeek George':29};const pdays:number=r=='Farouk'?Object.values(PD).reduce((a:any,b:any)=>a+b,0) as number:PD[r];const pd_=pt_/pdays,gap=sm.avg-pd_;o+=`<div><b>${f1(pd_)}</b><span>Planned Avg</span></div><div><b class="${gap>=0?'gt':'rt'}">${gap>0?'+':''}${f1(gap)}</b><span>Call rate vs Planned Avg</span></div><div><b>${pt_}</b><span>Planned visits (full cycle, CRM)</span></div><div><b>${pdays}</b><span>Plan days (CRM, ${r=='Farouk'?'sum of the 6 reps':'his own working days'})</span></div>`;const PT6:any={'Adel Abdelazim':169,'Ahmed Saad':177,'Hesham Hazem':180,'Mohamed Hamdy':167,'Mounir Borham':134,'Tawfeek George':152};const pt6:number=r=='Farouk'?979:PT6[r];if(pt6&&sm.total!=null){o+=`<div><b>${pt6}</b><span>PM planned through 6 Dec (CRM plan export, 30 Nov)</span></div><div><b class="${sm.total>=pt6?'gt':'rt'}">${(sm.total/pt6*100).toFixed(1)}%</b><span>PM visit volume vs plan through 6 Dec</span></div>`;if(r=='Farouk')o+=`<div><b>1,176</b><span>PM plan remaining 7-30 Dec</span></div>`;o+=`<div class="note" style="grid-column:1/-1">Volume against due slots, not matched doctor coverage (that is in Daily). Reports pulled ${DA.asofVisits}; last recorded visit 6 Dec. Plan cutoff 6 Dec, from the 30 Nov plan export.</div>`}}}
+ if(k=='PM'){const PP:any={'Adel Abdelazim':361,'Ahmed Saad':385,'Hesham Hazem':379,'Mohamed Hamdy':360,'Mounir Borham':329,'Tawfeek George':341};const pt_=r=='Farouk'?Object.values(PP).reduce((a:any,b:any)=>a+b,0) as number:PP[r];if(pt_&&sm.days){const PD:any={'Adel Abdelazim':29,'Ahmed Saad':33,'Hesham Hazem':33,'Mohamed Hamdy':30,'Mounir Borham':29,'Tawfeek George':29};const pdays:number=r=='Farouk'?Object.values(PD).reduce((a:any,b:any)=>a+b,0) as number:PD[r];const pd_=pt_/pdays,gap=sm.avg-pd_;o+=`<div><b>${f1(pd_)}</b><span>Planned Avg</span></div><div><b class="${gap>=0?'gt':'rt'}">${gap>0?'+':''}${f1(gap)}</b><span>Call rate vs Planned Avg</span></div><div><b>${pt_}</b><span>Planned visits (full cycle, CRM)</span></div><div><b>${pdays}</b><span>Plan days (CRM, ${r=='Farouk'?'sum of the 6 reps':'his own working days'})</span></div>`;const PT6:any={'Adel Abdelazim':182,'Ahmed Saad':187,'Hesham Hazem':191,'Mohamed Hamdy':179,'Mounir Borham':146,'Tawfeek George':165};const pt6:number=r=='Farouk'?1050:PT6[r];if(pt6&&sm.total!=null){o+=`<div><b>${pt6}</b><span>PM planned through 7 Dec (CRM, 8 Dec)</span></div><div><b class="${sm.total>=pt6?'gt':'rt'}">${(sm.total/pt6*100).toFixed(1)}%</b><span>PM visit volume vs plan through 7 Dec</span></div>`;if(r=='Farouk')o+=`<div><b>1,105</b><span>PM plan remaining 8-30 Dec</span></div>`;o+=`<div class="note" style="grid-column:1/-1">Volume against due slots, not matched doctor coverage (that is in Daily). Reports pulled ${DA.asofVisits}; last recorded visit 7 Dec. Plan cutoff 7 Dec, from the CRM plans pulled 8 Dec.</div>`}}}
  else if(sm.prev!=null)o+=`<div><b>${f1(sm.prev)}</b><span>Previous cycle per day</span></div><div><b class="${sm.chg>=0?'gt':'rt'}">${sm.chg>0?'+':''}${f1(sm.chg)}</b><span>Change per day</span></div>`;
  o+='</div></div>';
  o+='<div class="card sc"><h2>Visits per day</h2><table><tr><th>Day</th><th>Visits</th></tr>'+dl.map((d:any)=>`<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('')+`<tr class="b"><td>Total</td><td>${sm.total??''}</td></tr></table></div>`;
@@ -119,7 +130,7 @@ function draw(){
 nav.innerHTML=tabs.map(([k,n])=>`<button class="${k==cur?'on':''}" data-go="${k}">${n}</button>`).join('');
 let h='';
 if(cur=='sum'){const S=D.S;const AREA:any={'Tawfeek George':'40% Mansoura + Belqas + Aga','Mounir Borham':'40% Mansoura + Talkha + Nabaroh','Adel Abdelazim':'20% Mansoura + Mit Ghamr + Senbellawein','Mohamed Hamdy':'Dekernes + Manzala + Minyet El Nasr + Gamalia','Hesham Hazem':'55% Damietta + New Damietta + Kafr Saad + Kafr El Batikh','Ahmed Saad':'45% Damietta + Faraskour + Zarqa + Sherbin + Rawda'};h+=`<div class="card"><h2>Sales month: October 2026 (YTD = Jan to Oct 2026). Visit columns: cycle 16-30 Nov 2026 (cycle to date)</h2></div>`;
-h+=`<div class="card"><h2>Quick analysis (CRM, 1 Dec 2026, 11:50 AM)</h2><div class="kp" style="margin-top:8px"><div><b>2,155</b><span>Total Freq.</span></div><div><b>2,155</b><span>Total Planned</span></div><div><b>100%</b><span>Frequency Accuracy</span></div><div><b>668</b><span>Total Reports</span></div><div><b>29%</b><span>Plan Achievement (CRM, 30 Nov)</span></div></div></div>`;
+h+=`<div class="card"><h2>Quick analysis (CRM, 8 Dec 2026, 3:50 AM)</h2><div class="kp" style="margin-top:8px"><div><b>2,155</b><span>Total Freq.</span></div><div><b>2,155</b><span>Total Planned</span></div><div><b>100%</b><span>Frequency Accuracy</span></div><div><b>897</b><span>Total Reports</span></div><div><b>42%</b><span>Plan Achievement (CRM, 8 Dec)</span></div></div></div>`;
 h+='<div class="card sc"><table><tr>'+S[3].map((c:any,j:number)=>`<th>${c}</th>`+(j==0?'<th>Area</th>':'')).join('')+'</tr>';
 S.slice(4,13).forEach((r,i)=>{h+=`<tr class="${i>=6?'b':''}">`+r.map((v,j)=>{if(j==0)return (i<6?`<td><span class="link" data-go="rep" data-arg="${v}">${v}</span></td>`:`<td>${v}</td>`)+`<td class="l">${i<6?(AREA[v]||''):''}</td>`;
 if([1,2,4,5].includes(j))return `<td>${f0(v)}</td>`;if([3,6,7,8,9].includes(j))return `<td class="${cl(v)}">${pc(v)}</td>`;if(j>=10&&j<=12)return `<td>${v==null?'':v.toFixed(1)}</td>`;return `<td>${pc(v)}</td>`}).join('')+'</tr>'});
@@ -172,7 +183,7 @@ const q=bx.value.trim().toLowerCase();let hid=0;m.querySelectorAll('tr').forEach
         return () => root.current?.removeEventListener('click', onClick);
     }, []);
     return <div className="endo" ref={root}>
-        <header><h1>Team follow up</h1><nav id="nav"></nav></header>
+        <header><h1>Team follow up <button className="exp" onClick={exportXls} title="Download the tables shown in this tab as an Excel file">Export to Excel</button></h1><nav id="nav"></nav></header>
         <main id="m"></main>
     </div>;
 }
