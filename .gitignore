@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+# Source workbooks and generated outputs hold real team data: keep them out of git
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.png
+*.pdf
+scripts/manager-plan-*.xlsx
