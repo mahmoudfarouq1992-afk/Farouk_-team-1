@@ -1,0 +1,68 @@
+.endo,.endo *{box-sizing:border-box}
+.endo{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eff6f7;color:#1b2430;direction:ltr;min-height:100vh}
+.endo header{background:#0B7C86;color:#fff;padding:10px 14px;}
+.endo header h1{font-size:17px;margin:0 0 8px}
+.endo nav{display:flex;gap:6px;flex-wrap:wrap}
+.endo nav button{border:0;border-radius:18px;padding:8px 14px;font-size:14px;background:#3AA3AC;color:#fff;cursor:pointer}
+.endo nav button.on{background:#fff;color:#0B7C86;font-weight:700}
+.endo main{padding:12px;max-width:1100px;margin:auto}
+.endo .card{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+.endo h2{font-size:17px;margin:0 0 8px}
+.endo .sc{overflow-x:auto}
+.endo table{border-collapse:collapse;width:100%;font-size:13px}
+.endo th{background:#0B7C86;color:#fff;padding:6px 8px;text-align:center;position:sticky;top:0}
+.endo td{padding:6px 8px;border-bottom:1px solid #cfe3e5;text-align:right;white-space:nowrap}
+.endo td:first-child,.endo td.l{text-align:left}
+.endo tr.b td{font-weight:700;background:#e2f3f4}
+.endo .g{background:#c6efce}
+.endo .r{background:#f8cbad}
+.endo .link{color:#0B7C86;cursor:pointer;text-decoration:underline}
+.endo .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.endo .kp div{background:#e2f3f4;border-radius:8px;padding:8px}
+.endo .kp b{display:block;font-size:20px}
+.endo .kp span{font-size:12px;color:#556}
+.endo .act{border-left:5px solid #0B7C86;padding:8px 10px;margin:8px 0;background:#eaf6f7;border-radius:4px;white-space:normal;line-height:1.5}
+.endo .act h3{margin:0 0 2px;font-size:13px;color:#0B7C86}
+.endo .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.endo .chips button{border:1px solid #0B7C86;background:#fff;color:#0B7C86;border-radius:16px;padding:7px 12px;font-size:14px}
+.endo .chips button.on{background:#0B7C86;color:#fff}
+.endo .note{font-size:12px;color:#556}
+.endo svg text{font-size:11px}
+.endo .gt{color:#1b7f3b}.endo .rt{color:#C62828}.endo .chips.vt button{border-radius:8px}
+.endo td.w{white-space:normal;min-width:150px}
+
+.endo td.cm{min-width:240px;white-space:normal;line-height:1.5}.endo td.r{color:#C62828}
+
+.endo th.srt{cursor:pointer;user-select:none;white-space:nowrap}.endo th.srt:hover{background:#0A6C75}.endo td.dn{min-width:140px;max-width:170px;white-space:normal;word-break:break-word}
+
+.endo .srch{max-width:1076px;margin:10px auto 0;padding:0 8px}.endo .srch input{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #0B7C86;border-radius:20px;font-size:14px;background:#fff}
+
+/* mobile: shrink the page chrome so more of the screen is data */
+@media (max-width:560px){
+.endo{font-size:11px}
+.endo header{padding:6px 8px}
+.endo header h1{font-size:12px;margin:0 0 4px}
+.endo nav{gap:4px}
+.endo nav button{padding:4px 8px;font-size:11px;border-radius:12px}
+.endo main{padding:6px}
+.endo .card{padding:7px;margin-bottom:7px;border-radius:8px}
+.endo h2{font-size:13px;margin:0 0 4px}
+.endo table{font-size:10.5px}
+.endo th{padding:3px 4px}
+.endo td{padding:3px 4px}
+.endo .kp{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}
+.endo .kp div{padding:5px;border-radius:6px}
+.endo .kp b{font-size:14px}
+.endo .kp span{font-size:9px;line-height:1.15}
+.endo .chips{gap:4px;margin-bottom:6px}
+.endo .chips button{padding:4px 8px;font-size:11px;border-radius:10px}
+.endo .note{font-size:9.5px;line-height:1.3}
+.endo .srch{margin:4px auto 0;padding:0 4px}
+.endo .srch input{padding:5px 8px;font-size:11px}
+.endo td.dn{min-width:90px;max-width:120px}
+.endo td.cm{min-width:150px}
+.endo td.w{min-width:110px}
+.endo .act{padding:5px 7px;margin:5px 0}
+.endo .act h3{font-size:11px}
+.endo select,.endo input[type=date]{font-size:11px!important;padding:3px 6px!important}
+}
